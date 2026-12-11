@@ -1,0 +1,32 @@
+game:
+  board_size: 4
+  spawn_values:
+    2: 0.9
+    4: 0.1
+
+solver:
+  algorithm: expectimax
+  max_depth: 5
+  time_limit_ms: 2000
+  use_transposition: true
+
+vision:
+  # Normalized bounds for the current full-desktop Redfinger window layout.
+  board_bounds: [0.637, 0.337, 0.837, 0.643]
+  # Common single-digit OCR confusions observed on the Ragnarok tile art.
+  ocr_value_corrections:
+    "1": 4
+    "5": 2
+    "3": 8
+    "6": 8
+  empty_cell_brightness_threshold: 180
+  minimum_ocr_confidence: 0.35
+
+benchmark:
+  games: 100
+  seed: 42
+  target_tile: 2048
+
+logging:
+  level: INFO
+  save_game_history: true
